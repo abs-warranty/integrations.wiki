@@ -24,7 +24,7 @@ The partner will call the API with a standard HTTP POST that has the following H
 ```header 'authorization: Bearer <JWT Token>'```   
 ```header 'content-type: application/json'```
 
-If anything goes wrong with the Authentication the API will return 401 (Unauthorized)
+If anything goes wrong with the Authentication the API will return ```401 (Unauthorized)```
 
 # Sending Data
 
