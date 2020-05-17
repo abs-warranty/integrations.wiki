@@ -26,25 +26,41 @@ The body of the post will be a JSON representation of the object being passed (R
 
 Numbers should be passed as true numbers to make validation simpler, strings will be quoted as standard JSON.
 
-* A successful post will return HTTP status 200 (Success)
-* A post with multiple records where some were accepted and some were rejected will return HTTP status 206 (Partial Content) and a JSON array of the records accepted and the the fields that caused erors 
-* Missing or bad data will return HTTP status 400 (Bad Request) and a JSON array of the fields that caused the error
-* A failed authorization will return HTTP Status 401 (Unauthorized)
+Return code will be standard HTTP Status codes with more information about each post as JSON in the body
+
+### Return Codes:
+
+* ```200 (Success)``` Successful POST, all records written
+* ```206 (Partial Content)``` A post with multiple records had some written and some rejected. The body will be a JSON array of the records accepted and the the fields that caused errors 
+* ```400 (Bad Request)``` The POST was missing required fields or all records were rejected. The body will be a JSON array of the fields that caused the error
+* ```401 (Unauthorized)``` Failed authorization, check your Partner ID and JWT Token
 
 # Testing Flow
 
-While testing and debugging the partner can send a header called “test” set to true to have the data go into a set of matching test tables and keep testing data out of the main tables. Alternatively, you can just append “_test” to your company name on the url like this:
-https://data.absintegrations.com/v1/postdata/tirecompany_test
+While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```postdata_test``` rather than ```postdata``` the url like this:
+
+```https://data.absintegrations.com/v1/postdata_test/tirecompany```
 
 # Record Types The API Accepts
 
+The API accepts four main record types, they may not all be applicable to your use case.
+
+* Registrations
+* Cancellations
+* Claims
+* Sales
+
+Some key logic to understand:
+
+* A Registration can only be cancelled once
+* Claims can only be submitted to a valid registration (not cancelled, not expired)
+* Claims can only be submitted to a registration if there are still tires insured on the claim 
+
+Below is a list of our standard tables and their fields. If your system can’t generate each of these or if your system has key fields not listed, please contact ABS to discuss your specifics.
+
+The Field Name listed below will be the JSON label for the application/json body of the POST to the API.
+
 ## Registrations:
-
-Here is a list of our standard fields. If your system can’t generate each of these or if your system has key fields not listed, please contact ABS to discuss your specifics.
-
-The Field Name listed below would be the JSON labels for the application/json body of the POST to the API.
-
-### Registration Tables: JSON header “Registrations”
 
 |Field Name|Field Desc|Data Type|Required|Notes|
 |----------|----------|---------|---------|---------|
@@ -77,7 +93,6 @@ The Field Name listed below would be the JSON labels for the application/json bo
 
 ## Claims:
 
-### Claims Table: JSON header “Claims”
 
 |Field Name|Field Desc|Data Type|Required|Notes|
 |-----------|----------|-------------|---------|---------|
@@ -107,7 +122,6 @@ The Field Name listed below would be the JSON labels for the application/json bo
 
 ## Sales:
 
-### Sales Fields: JSON header “Sales”
 
 |Field Name|Field Desc|Data Type|Required|Notes|
 |-----------|----------|-------------|---------|---------|
@@ -124,7 +138,6 @@ The Field Name listed below would be the JSON labels for the application/json bo
 
 ## Cancellations:
 
-### Cancellations Fields: JSON header “Cancellations”
 
 |Field Name|Field Desc|Data Type|Required|Notes|
 |-----------|----------|-------------|---------|---------|
