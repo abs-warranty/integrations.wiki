@@ -39,7 +39,7 @@ Return code will be standard HTTP Status codes with more information about each 
 
 While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```postdata_test``` rather than ```postdata``` the url like this:
 
-```https://data.absintegrations.com/v1/postdata_test/tirecompany```
+```https://data.absintegrations.com/v2/postdata_test/tirecompany```
 
 # Record Types The API Accepts
 
@@ -151,14 +151,17 @@ Money: Money / dollar amounts should be numeric with 2 decimal point precision o
 
 If any of data fields are required and empty or malformed, the API will return a HTTP status 400 “Bad Request”. It should be easy to determine which fields are not present in the JSON data or badly formed, feel free to contact us if seemingly valid data is being rejected.
 
+---
+
 # Examples
+
+Call the API with the JWT as bearer token and a content type of application/json with the data in the body. Each call should give you a 200 success with “Successfully Posted” as the response.
 
 ## Registrations Example
 
-Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
-
-```curl --request POST \
---url https://data.absintegrations.com/v1/postdata/[companyName] \
+```
+curl --request POST \
+--url https://data.absintegrations.com/v2/postdata/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -186,15 +189,11 @@ Call the API with the JWT as bearer token and a content type of application/json
 }]}
 ```
 
-That should give you a 200 success with “Successfully Posted” as the response.
-
 ## Claims Example
-
-Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v1/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/postdata/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -218,15 +217,11 @@ curl --request POST \
 }]}
 ```
 
-That should give you a 200 success with “Successfully Posted” as the response.
-
 ## Sales Example
-
-Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v1/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/postdata/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -244,15 +239,11 @@ curl --request POST \
 }]}
 ```
 
-That should give you a 200 success with “Successfully Posted” as the response.
-
 ## Cancellations Example
-
-Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v1/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/postdata/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -263,60 +254,51 @@ curl --request POST \
 "CancelDate": "2020-01-27"
 }]}
 ```
+---
 
-That should give you a 200 success with “Successfully Posted” as the response.
-
-Query Flow
+# Querying Back Responses with GET
 
 All four data items (Registrations, Claims, Sales and Cancellations) can also be queried back with a simple HTTP GET request. Use the same authorization header and include the following:
-Field Name|Values|Required
-rec|
-registrations, claims, sales or
 
-cancellations
-
-One of these 4 must be in the GET request
-
-| OrgID | A valid OrgID if you are using them | No  |
-| ----- | ----------------------------------- | --- ||  |
-| ShopID        | A valid ShopID                      | Yes for registrations, claims & sales |
-| InvoiceNumber | A valid InvoiceNumber               | Yes for registrations, claims & sales |
-| ShopID        | A valid ShopID cancellations only   | Yes for cancellations                 |
-| InvoiceNumber | A valid ShopID cancellations only   | Yes for cancellations                 |
+| Field Name    | Values                                        | Required                                  |
+| ------------- | --------------------------------------------- | ----------------------------------------- |
+| rec           | registrations, claims, sales or cancellations | One of these 4 must be in the GET request |
+| OrgID         | A valid OrgID if you are using them           | No                                        |
+| ShopID        | A valid ShopID                                | Yes for registrations, claims & sales     |
+| InvoiceNumber | A valid InvoiceNumber                         | Yes for registrations, claims & sales     |
 
 
+## Example: (Registrations)
 
-Example: (registrations)
-
-curl --location --request GET https://data.absintegrations.com/v1/postdata/[companyname]?rec=registrations&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
-
+```
+curl --location --request GET https://data.absintegrations.com/v2/postdata/[companyname]?rec=registrations&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
 --header 'content-type: application/json' \
-
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
+```
 
-Example: (claims)
+## Example: (Claims)
 
-curl --location --request GET https://data.absintegrations.com/v1/postdata/[companyname]?rec=claims&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
-
+```
+curl --location --request GET https://data.absintegrations.com/v2/postdata/[companyname]?rec=claims&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
 --header 'content-type: application/json' \
-
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
+```
 
-Example: (cancellations)
+## Example: (Cancellations)
 
-curl --location --request GET https://data.absintegrations.com/v1/postdata/[companyname]?rec=cancellations&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
-
+```
+curl --location --request GET https://data.absintegrations.com/v2/postdata/[companyname]?rec=cancellations&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
 --header 'content-type: application/json' \
-
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
+```
 
-Responses
+### Responses
 
-A successful GET request will return a status of 200 “OK” with the requested record as a JSON object in the body.
+* ```200 (Success)``` The record was retrieved and the requested record will be a JSON object in the body.
+* ```400 (Bad Request)``` Required fields are missing, a listing of the expected fields will be in the body as JSON.
+* ```204 (No Content)``` The GET request had the proper format but that does not match any records in the database. The body will be blank.
 
-If required fields are missing the API will return a status of 400 “Bad Request” a listing of the expected fields in the body as JSON.
-
-A GET request with the proper format but that does not match any records in the database will return a 204 “No Content” header and the body will be blank.
+---
 
 Special needs
 
