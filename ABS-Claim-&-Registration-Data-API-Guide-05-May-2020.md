@@ -62,89 +62,84 @@ The Field Name listed below will be the JSON label for the application/json body
 
 ## Registrations:
 
-|Field Name|Field Desc|Data Type|Required|Notes|
-|----------|----------|---------|---------|---------|
-|OrgID|        Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
-|ShopID     |Dealer/Store/Shop ID|string(25)|Y|Shop where the tires were sold|
-|InvoiceNumber|Invoice Number|string(50)|Y|Invoice for the registration|
-|PlanEnrollDate Plan Enroll Date|datetime|Y|Date of enrollment|
-|EmployeeID     Employee ID|string(50)|Y|To track individual responsible for TPP sale|
-|CustomerID|    Customer ID|String(50)|Y|Enables data to be filtered by individual customer (could be customer name or customer id number)|
-|VehicleYear|Vehicle Year|string(25)||Four-digit year|
-|VehicleMake|Vehicle Make|string(25)|||
-|VehicleModel|Vehicle Model|string(25)|||
-|VIN|        VIN|string(50)||If available|
-|CurrentMileage|Current Vehicle Mileage|int||Mileage at time of TPP registration/sale|
-|TireCount|    Count of Tires Covered|int|Y||
-|TPPPrice|    TPP Price|money|Y||
-|TireBrand|    Tire Make/Brand|string(25)|Y|For all tire sales with an attached TPP|
-|TireModel|    Tire Model|string(25)||“”|
-|TireSize|    Tire Size|string(25)|Y|“”|
-|TirePrice|    Tire Retail Price|money|Y|“”|
-|TireCost|    Tire Wholesale Price|money|Y|“”|
-|TireDOT1|    TireDOT1|string(25)|Y|For all tire sales with an attached TPP / if available|
-|TireDOT2|    TireDOT2|string(25)||“”|
-|TireDOT3|    TireDOT3|string(25)||“”|
-|TireDOT4|    TireDOT4|string(25)||“”|
-|TireDOT5|    TireDOT5|string(25)||“”|
-|TireDOT6|    TireDOT6|string(25)||“”|
-|CommercialVehicle|Commercial Vehicle|string(5)||Yes or No (Default is No)|
-
+| Field Name        | Field Desc              | Data Type   | Required | Notes                                                                                             |
+| ----------------- | ----------------------- | ----------- | -------- | ------------------------------------------------------------------------------------------------- |
+| OrgID             | Organization ID         | string (50) | N        | Optional field for grouping things like ownership groups. Will be blank if not passed in          |
+| ShopID            | Dealer/Store/Shop ID    | string(25)  | Y        | Shop where the tires were sold                                                                    |
+| InvoiceNumber     | Invoice Number          | string(50)  | Y        | Invoice for the registration                                                                      |
+| PlanEnrollDate    | Plan Enroll Date        | datetime    | Y        | Date of enrollment                                                                                |
+| EmployeeID        | Employee ID             | string(50)  | Y        | To track individual responsible for TPP sale                                                      |
+| CustomerID        | Customer ID             | String(50)  | Y        | Enables data to be filtered by individual customer (could be customer name or customer id number) |
+| VehicleYear       | Vehicle Year            | string(25)  |          | Four-digit year                                                                                   |
+| VehicleMake       | Vehicle Make            | string(25)  |          |                                                                                                   |
+| VehicleModel      | Vehicle Model           | string(25)  |          |                                                                                                   |
+| VIN               | VIN                     | string(50)  |          | If available                                                                                      |
+| CurrentMileage    | Current Vehicle Mileage | int         |          | Mileage at time of TPP registration/sale                                                          |
+| TiresCovered      | Count of Tires Covered  | int         | Y        | How many tires are covered on this registration                                                   |
+| TPPPrice          | TPP Price               | money       | Y        |                                                                                                   |
+| TireBrand         | Tire Make/Brand         | string(25)  | Y        | For all tire sales with an attached TPP                                                           |
+| TireModel         | Tire Model              | string(25)  |          | “”                                                                                                |
+| TireSize          | Tire Size               | string(25)  | Y        | “”                                                                                                |
+| TirePrice         | Tire Retail Price       | money       | Y        | “”                                                                                                |
+| TireCost          | Tire Wholesale Price    | money       | Y        | “”                                                                                                |
+| TireDOT1          | TireDOT1                | string(25)  | Y        | For all tire sales with an attached TPP / if available                                            |
+| TireDOT2          | TireDOT2                | string(25)  |          | “”                                                                                                |
+| TireDOT3          | TireDOT3                | string(25)  |          | “”                                                                                                |
+| TireDOT4          | TireDOT4                | string(25)  |          | “”                                                                                                |
+| TireDOT5          | TireDOT5                | string(25)  |          | “”                                                                                                |
+| TireDOT6          | TireDOT6                | string(25)  |          | “”                                                                                                |
+| CommercialVehicle | Commercial Vehicle      | string(5)   |          | Yes or No (Default is No)                                                                         |
 
 ## Claims:
 
-
-|Field Name|Field Desc|Data Type|Required|Notes|
-|-----------|----------|-------------|---------|---------|
-|OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
-|ShopID|Dealer/Store/Shop ID|string(25)|Y|Shop where the repair was performed|
-|InvoiceNumber|Repair Invoice Number|string(25)|Y|Invoice for the repair work|
-|ClaimDate|Claim Date|datetime|Y|Date of claim|
-|OriginalShopID|Original Store / ShopID|string(25)|Y|Shop ID from original sale and registration|
-|OriginalnvoiceNumber|Original Invoice Number|string(50)|Y|Invoice from the original sale and registration|
-|VIN|VIN|string(50)||If available|
-|VehicleMileage|Vehicle Mileage at Time of Claim|int||Mileage at the time of repair|
-|TireClaimCount|Count of Tires in Claim|int|Y||
-|CreditAmount|Amount Credited to Customer (Total)|money|Y|Discount amount * quantity|
-|CostPerUnit|Amount the Claim Cost Per Unit|money|Y|Replacement cost per tire at time of repair|
-|TireLocation1|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
-|TireLocation2|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
-|TireLocation3|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
-|TireLocation4|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
-|TireLocation5|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
-|TireLocation6|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
-|ServiceDescription|Service Classification / Description|string(200)||i.e., "sidewall" or "screw in tread" - incorporate dropdown into POS screen?|
-|TireBrand|Replacement Tire Make/Brand|string(25)|Y||
-|TireModel|Replacement Tire Model|string(25)|||
-|TireSize|Replacement Tire Size|string(25)|Y||
-|TireCost|Replacement Tire Price|money|Y||
-
+| Field Name          | Field Desc                           | Data Type   | Required | Notes                                                                                       |
+| ------------------- | ------------------------------------ | ----------- | -------- | ------------------------------------------------------------------------------------------- |
+| OrgID               | Organization ID                      | string (50) | N        | Optional field for grouping by things like ownership groups. Will be blank if not passed in |
+| ShopID              | Dealer/Store/Shop ID                 | string(25)  | Y        | Shop where the registration was sold                                                        |
+| InvoiceNumber       | Repair Invoice Number                | string(25)  | Y        | Invoice Number for the original registration sale                                           |
+| ClaimDate           | Claim Date                           | datetime    | Y        | Date of claim                                                                               |
+| RepairShopID        | Original Store / ShopID              | string(25)  | Y        | Shop ID where the repair was performed                                                      |
+| RepairlnvoiceNumber | Original Invoice Number              | string(50)  | Y        | Invoice from the repair work                                                                |
+| VIN                 | VIN                                  | string(50)  |          | If available                                                                                |
+| VehicleMileage      | Vehicle Mileage at Time of Claim     | int         |          | Mileage at the time of repair                                                               |
+| TireClaimCount      | Count of Tires in Claim              | int         | Y        | How many tires were repaired                                                                |
+| CreditAmount        | Amount Credited to Customer (Total)  | money       | Y        | Discount amount * quantity                                                                  |
+| CostPerUnit         | Amount the Claim Cost Per Unit       | money       | Y        | Replacement cost per tire at time of repair                                                 |
+| TireLocation1       | Location of tire 1 on vehicle        | string(200) |          | Ex. “front passenger” or “right front”                                                      |
+| TireLocation2       | Location of tire 2 on vehicle        | string(200) |          | ""                                                                                          |
+| TireLocation3       | Location of tire 3 on vehicle        | string(200) |          | ""                                                                                          |
+| TireLocation4       | Location of tire 4 on vehicle        | string(200) |          | ""                                                                                          |
+| TireLocation5       | Location of tire 5 on vehicle        | string(200) |          | ""                                                                                          |
+| TireLocation6       | Location of tire 6 on vehicle        | string(200) |          | ""                                                                                          |
+| ServiceDescription  | Service Classification / Description | string(200) |          | i.e., "sidewall" or "screw in tread" - incorporate dropdown into POS screen?                |
+| TireBrand           | Replacement Tire Make/Brand          | string(25)  | Y        |                                                                                             |
+| TireModel           | Replacement Tire Model               | string(25)  |          |                                                                                             |
+| TireSize            | Replacement Tire Size                | string(25)  | Y        |                                                                                             |
+| TireCost            | Replacement Tire Price               | money       | Y        |                                                                                             |
 
 ## Sales:
 
-
-|Field Name|Field Desc|Data Type|Required|Notes|
-|-----------|----------|-------------|---------|---------|
-|OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
-|ShopID|Dealer/Store/Shop ID|string(25)|Y|Shop that made the sale|
-|InvoiceNumber|Sale Invoice Number|string(25)|Y|Invoice number for the sale|
-|SaleDate|Date Sold|datetime|Y|Date of the sale|
-|TireCount|Count of Tires Covered|int|Y|Number of tires sold|
-|TireBrand|Tire Make/Brand|string(25)|Y|for all tire sales with and without an attached TPP|
-|TireModel|Tire Model|string(25)||“”|
-|TireSize|Tire Size|string(25)|Y|“”|
-|TirePrice|Tire Retail Price|money|Y|“” what customer pays|
-|TireCost|Tire Wholesale Price|money|Y|“” what shop pays|
+| Field Name    | Field Desc             | Data Type   | Required | Notes                                                                                       |
+| ------------- | ---------------------- | ----------- | -------- | ------------------------------------------------------------------------------------------- |
+| OrgID         | Organization ID        | string (50) | N        | Optional field for grouping by things like ownership groups. Will be blank if not passed in |
+| ShopID        | Dealer/Store/Shop ID   | string(25)  | Y        | Shop that made the sale                                                                     |
+| InvoiceNumber | Sale Invoice Number    | string(25)  | Y        | Invoice number for the sale                                                                 |
+| SaleDate      | Date Sold              | datetime    | Y        | Date of the sale                                                                            |
+| TireCount     | Count of Tires Covered | int         | Y        | Number of tires sold                                                                        |
+| TireBrand     | Tire Make/Brand        | string(25)  | Y        | for all tire sales with and without an attached TPP                                         |
+| TireModel     | Tire Model             | string(25)  |          | “”                                                                                          |
+| TireSize      | Tire Size              | string(25)  | Y        | “”                                                                                          |
+| TirePrice     | Tire Retail Price      | money       | Y        | “” what customer pays                                                                       |
+| TireCost      | Tire Wholesale Price   | money       | Y        | “” what shop pays                                                                           |
 
 ## Cancellations:
 
-
-|Field Name|Field Desc|Data Type|Required|Notes|
-|-----------|----------|-------------|---------|---------|
-|OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
-|OriginalShopID|Dealer/Store/Shop ID|string(25)|Y|Shop ID from original sale and registration|
-|OriginalInvoiceNumber|Sale Invoice Number|string(25)|Y|Invoice from the original sale and registration|
-|CancelDate|Date Cancelled|datetime|Y|Date of the cancellation|
+| Field Name    | Field Desc           | Data Type   | Required | Notes                                                                                      |
+| ------------- | -------------------- | ----------- | -------- | ------------------------------------------------------------------------------------------ |
+| OrgID         | Organization ID      | string (50) | N        | Optional field for grouping by things like ownership group. Will be blank if not passed in |
+| ShopID        | Dealer/Store/Shop ID | string(25)  | Y        | Shop ID from original sale and registration                                                |
+| InvoiceNumber | Sale Invoice Number  | string(25)  | Y        | Invoice from the original sale and registration                                            |
+| CancelDate    | Date Cancelled       | datetime    | Y        | Date of the cancellation                                                                   |
 
 ### Notes on data types:
 
@@ -162,8 +157,7 @@ If any of data fields are required and empty or malformed, the API will return a
 
 Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
-```
-curl --request POST \
+```curl --request POST \
 --url https://data.absintegrations.com/v1/postdata/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
@@ -189,8 +183,7 @@ curl --request POST \
 "TireCost": 105.98,
 "TireDOT1": "DOT 73C2 KLH0913",
 "CommercialVehicle": "false"
-}]}
-```
+}]}```
 
 That should give you a 200 success with “Successfully Posted” as the response.
 
@@ -209,8 +202,8 @@ curl --request POST \
 "ShopID": "0056678",
 "InvoiceNumber": "35554367",
 "ClaimDate": "2020-01-27",
-"OriginalShopID": "0056698",
-"OriginalInvoiceNumber": "9994498",
+"ShopID": "0056698",
+"InvoiceNumber": "9994498",
 "VehicleMileage": 96192,
 "TireClaimCount": 4,
 "CreditAmount": 64.04,
@@ -264,8 +257,8 @@ curl --request POST \
 --data {
 "Cancellations": [
 {
-"OriginalShopID": "005054568",
-"OriginalInvoiceNumber": "354365667",
+"ShopID": "005054568",
+"InvoiceNumber": "354365667",
 "CancelDate": "2020-01-27"
 }]}
 ```
@@ -283,12 +276,12 @@ cancellations
 
 One of these 4 must be in the GET request
 
-|OrgID|A valid OrgID if you are using them|No|
-|-----------|----------|-------------|---------|---------|
-|ShopID|A valid ShopID|Yes for registrations, claims & sales|
-|InvoiceNumber|A valid InvoiceNumber|Yes for registrations, claims & sales|
-|OriginalShopID|A valid ShopID cancellations only|Yes for cancellations|
-|OriginalInvoiceNumber|A valid ShopID cancellations only|Yes for cancellations|
+| OrgID | A valid OrgID if you are using them | No  |
+| ----- | ----------------------------------- | --- ||  |
+| ShopID        | A valid ShopID                      | Yes for registrations, claims & sales |
+| InvoiceNumber | A valid InvoiceNumber               | Yes for registrations, claims & sales |
+| ShopID        | A valid ShopID cancellations only   | Yes for cancellations                 |
+| InvoiceNumber | A valid ShopID cancellations only   | Yes for cancellations                 |
 
 
 
@@ -310,7 +303,7 @@ curl --location --request GET https://data.absintegrations.com/v1/postdata/[comp
 
 Example: (cancellations)
 
-curl --location --request GET https://data.absintegrations.com/v1/postdata/[companyname]?rec=cancellations&partnerid=[partnerid]&originalshopid=12345&originalinvoicenumber=12345 \
+curl --location --request GET https://data.absintegrations.com/v1/postdata/[companyname]?rec=cancellations&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
 
 --header 'content-type: application/json' \
 
