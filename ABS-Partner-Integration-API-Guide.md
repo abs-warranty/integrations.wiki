@@ -2,17 +2,19 @@
 
 Welcome to the ABS Partner API Doc.   
 
-The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look something like     https://data.absintegrations.com/v2/partners/tirecompany.
+The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look like
+    
+https://data.absintegrations.com/v2/partners/tirecompany.
 
 The API uses a very simple REST protocol that, once authorized, just takes a FORM POST with some authorization info in the headers and a JSON representation of the data being sent in the body of the POST.
+
+# Authentication
 
 For authentication ABS uses standard JWT tokens encrypted with a secret key that ABS will provide. We use the HS256 encryption format and will assign a partner id to be sent as a JWT claim. Think of the way we use JWTs as modern API keys without the security exposure of basic authentication. JWTs can be created by most web development libraries and can be tested out at sites like this one:
 
 https://jwt.io/#debugger-io
 
 If your systems are not equipped to handle JWT token-based authentication, please contact us to discuss simpler but less secure options.
-
-# Authentication
 
 ABS will assign each partner a client secret (a long string of random numbers) and a partner id.
 
@@ -21,6 +23,10 @@ Using standard web development libraries, the partner will generate a JWT token 
 The partner will call the API with a standard HTTP POST that has the following Headers set:   
 ```header 'authorization: Bearer <JWT Token>'```   
 ```header 'content-type: application/json'```
+
+If anything goes wrong with the Authentication the API will return 401 (Unauthorized)
+
+# Sending Data
 
 The body of the post will be a JSON representation of the object being passed (Registrations, Claims, Sales or Cancellations) and the fields listed below in the data dictionary.
 
