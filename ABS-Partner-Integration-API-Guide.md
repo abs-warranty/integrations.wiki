@@ -2,7 +2,7 @@
 
 Welcome to the ABS Partner API Doc.   
 
-The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look something like     https://data.absintegrations.com/v2/postdata/tirecompany.
+The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look something like     https://data.absintegrations.com/v2/partners/tirecompany.
 
 The API uses a very simple REST protocol that, once authorized, just takes a FORM POST with some authorization info in the headers and a JSON representation of the data being sent in the body of the POST.
 
@@ -37,9 +37,9 @@ Return code will be standard HTTP Status codes with more information about each 
 
 # Testing Flow
 
-While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```postdata_test``` rather than ```postdata``` the url like this:
+While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```partners_test``` rather than ```partners``` the url like this:
 
-```https://data.absintegrations.com/v2/postdata_test/tirecompany```
+```https://data.absintegrations.com/v2/partners_test/tirecompany```
 
 # Record Types The API Accepts
 
@@ -161,7 +161,7 @@ Call the API with the JWT as bearer token and a content type of application/json
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v2/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/partners/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -193,7 +193,7 @@ curl --request POST \
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v2/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/partners/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -221,7 +221,7 @@ curl --request POST \
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v2/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/partners/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -243,7 +243,7 @@ curl --request POST \
 
 ```
 curl --request POST \
---url https://data.absintegrations.com/v2/postdata/[companyName] \
+--url https://data.absintegrations.com/v2/partners/[companyName] \
 --header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
@@ -271,7 +271,7 @@ All four data items (Registrations, Claims, Sales and Cancellations) can also be
 ## Example: (Registrations)
 
 ```
-curl --location --request GET https://data.absintegrations.com/v2/postdata/[companyname]?rec=registrations&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
+curl --location --request GET https://data.absintegrations.com/v2/partners/[companyname]?rec=registrations&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
@@ -279,7 +279,7 @@ curl --location --request GET https://data.absintegrations.com/v2/postdata/[comp
 ## Example: (Claims)
 
 ```
-curl --location --request GET https://data.absintegrations.com/v2/postdata/[companyname]?rec=claims&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
+curl --location --request GET https://data.absintegrations.com/v2/partners/[companyname]?rec=claims&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
@@ -287,7 +287,7 @@ curl --location --request GET https://data.absintegrations.com/v2/postdata/[comp
 ## Example: (Cancellations)
 
 ```
-curl --location --request GET https://data.absintegrations.com/v2/postdata/[companyname]?rec=cancellations&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
+curl --location --request GET https://data.absintegrations.com/v2/partners/[companyname]?rec=cancellations&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
