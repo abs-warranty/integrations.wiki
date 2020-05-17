@@ -35,7 +35,10 @@ Numbers should be passed as true numbers to make validation simpler, strings wil
 
 While testing and debugging the partner can send a header called “test” set to true to have the data go into a set of matching test tables and keep testing data out of the main tables. Alternatively, you can just append “_test” to your company name on the url like this:
 https://data.absintegrations.com/v1/postdata/tirecompany_test
-Data Fields (Registrations):
+
+# Record Types The API Accepts
+
+## Data Fields (Registrations):
 
 Here is a list of our standard fields. If your system can’t generate each of these or if your system has key fields not listed, please contact ABS to discuss your specifics.
 
@@ -43,84 +46,99 @@ The Field Name listed below would be the JSON labels for the application/json bo
 
 Registration Fields: JSON header “Registrations”
 
-|Field Name	Field Desc	Data Type	Required	Notes
-|OrgID	Organization / Franchise ID	int	N	Optional ID for grouping Shops. Will be 0 if not passed in
-|ShopID	Dealer/Store/Shop ID	string(25)	Y	Shop where the tires were sold
-|InvoiceNumber	Invoice Number	string(50)	Y	Invoice for the registration
-PlanEnrollDate	Plan Enroll Date	datetime	Y	Date of enrollment
-EmployeeID	Employee ID	string(50)	Y	To track individual responsible for TPP sale
-CustomerID	Customer ID	String(50)	Y	Enables data to be filtered by individual customer (could be customer name or customer id number)
-VehicleYear	Vehicle Year	string(25)		Four-digit year
-VehicleMake	Vehicle Make	string(25)		
-VehicleModel	Vehicle Model	string(25)		
-VIN	VIN	string(50)		If available
-CurrentMileage	Current Vehicle Mileage	int		Mileage at time of TPP registration/sale
-TireCount	Count of Tires Covered	int	Y	
-TPPPrice	TPP Price	money	Y	
-TireBrand	Tire Make/Brand	string(25)	Y	For all tire sales with an attached TPP
-TireModel	Tire Model	string(25)		“”
-TireSize	Tire Size	string(25)	Y	“”
-TirePrice	Tire Retail Price	money	Y	“”
-TireCost	Tire Wholesale Price	money	Y	“”
-TireDOT1	TireDOT1	string(25)	Y	For all tire sales with an attached TPP / if available
-TireDOT2	TireDOT2	string(25)		“”
-TireDOT3	TireDOT3	string(25)		“”
-TireDOT4	TireDOT4	string(25)		“”
-TireDOT5	TireDOT5	string(25)		“”
-TireDOT6	TireDOT6	string(25)		“”
-CommercialVehicle	Commercial Vehicle	string(5)		Yes or No (Default is No)
-Data Fields (Claims):
+|Field Name|Field Desc|Data Type|Required|Notes|
+|----------|----------|---------|---------|---------|
+|OrgID|        Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
+|ShopID     |Dealer/Store/Shop ID|string(25)|Y|Shop where the tires were sold|
+|InvoiceNumber|Invoice Number|string(50)|Y|Invoice for the registration|
+|PlanEnrollDate Plan Enroll Date|datetime|Y|Date of enrollment|
+|EmployeeID     Employee ID|string(50)|Y|To track individual responsible for TPP sale|
+|CustomerID|    Customer ID|String(50)|Y|Enables data to be filtered by individual customer (could be customer name or customer id number)|
+|VehicleYear|Vehicle Year|string(25)||Four-digit year|
+|VehicleMake|Vehicle Make|string(25)|||
+|VehicleModel|Vehicle Model|string(25)|||
+|VIN|        VIN|string(50)||If available|
+|CurrentMileage|Current Vehicle Mileage|int||Mileage at time of TPP registration/sale|
+|TireCount|    Count of Tires Covered|int|Y||
+|TPPPrice|    TPP Price|money|Y||
+|TireBrand|    Tire Make/Brand|string(25)|Y|For all tire sales with an attached TPP|
+|TireModel|    Tire Model|string(25)||“”|
+|TireSize|    Tire Size|string(25)|Y|“”|
+|TirePrice|    Tire Retail Price|money|Y|“”|
+|TireCost|    Tire Wholesale Price|money|Y|“”|
+|TireDOT1|    TireDOT1|string(25)|Y|For all tire sales with an attached TPP / if available|
+|TireDOT2|    TireDOT2|string(25)||“”|
+|TireDOT3|    TireDOT3|string(25)||“”|
+|TireDOT4|    TireDOT4|string(25)||“”|
+|TireDOT5|    TireDOT5|string(25)||“”|
+|TireDOT6|    TireDOT6|string(25)||“”|
+|CommercialVehicle|Commercial Vehicle|string(5)||Yes or No (Default is No)|
+
+
+
+
+
+## Data Fields (Claims):
 
 Claim Fields: JSON header “Claims”
 
-Field Name	Field Desc	Data Type	Required	Notes
-OrgID	Organization / Franchise ID	int	N	Optional ID for grouping Shops. Will be 0 if not passed in
-ShopID	Dealer/Store/Shop ID	string(25)	Y	Shop where the repair was performed
-InvoiceNumber	Repair Invoice Number	string(25)	Y	Invoice for the repair work
-ClaimDate	Claim Date	datetime	Y	Date of claim
-OriginalShopID	Original Store / ShopID	string(25)	Y	Shop ID from original sale and registration
-OriginalnvoiceNumber	Original Invoice Number	string(50)	Y	Invoice from the original sale and registration
-VIN	VIN	string(50)		If available
-VehicleMileage	Vehicle Mileage at Time of Claim	int		Mileage at the time of repair
-TireClaimCount	Count of Tires in Claim	int	Y	
-CreditAmount	Amount Credited to Customer (Total)	money	Y	Discount amount * quantity
-CostPerUnit	Amount the Claim Cost Per Unit	money	Y	Replacement cost per tire at time of repair
-TireLocation1	Location of tire on vehicle	string(200)		Ex. “front passenger” or “right front”
-TireLocation2	Location of tire on vehicle	string(200)		Ex. “front passenger” or “right front”
-TireLocation3	Location of tire on vehicle	string(200)		Ex. “front passenger” or “right front”
-TireLocation4	Location of tire on vehicle	string(200)		Ex. “front passenger” or “right front”
-TireLocation5	Location of tire on vehicle	string(200)		Ex. “front passenger” or “right front”
-TireLocation6	Location of tire on vehicle	string(200)		Ex. “front passenger” or “right front”
-ServiceDescription	Service Classification / Description	string(200)		i.e., "sidewall" or "screw in tread" - incorporate dropdown into POS screen?
-TireBrand	Replacement Tire Make/Brand	string(25)	Y	
-TireModel	Replacement Tire Model	string(25)		
-TireSize	Replacement Tire Size	string(25)	Y	
-TireCost	Replacement Tire Price	money	Y	
-Data Fields (Sales):
+Field Name|Field Desc|Data Type|Required|Notes|
+|-----------|----------|-------------|---------|---------|
+|OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
+|ShopID|Dealer/Store/Shop ID|string(25)|Y|Shop where the repair was performed|
+|InvoiceNumber|Repair Invoice Number|string(25)|Y|Invoice for the repair work|
+|ClaimDate|Claim Date|datetime|Y|Date of claim|
+|OriginalShopID|Original Store / ShopID|string(25)|Y|Shop ID from original sale and registration|
+|OriginalnvoiceNumber|Original Invoice Number|string(50)|Y|Invoice from the original sale and registration|
+|VIN|VIN|string(50)||If available|
+|VehicleMileage|Vehicle Mileage at Time of Claim|int||Mileage at the time of repair|
+|TireClaimCount|Count of Tires in Claim|int|Y||
+|CreditAmount|Amount Credited to Customer (Total)|money|Y|Discount amount * quantity|
+|CostPerUnit|Amount the Claim Cost Per Unit|money|Y|Replacement cost per tire at time of repair|
+|TireLocation1|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
+|TireLocation2|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
+|TireLocation3|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
+|TireLocation4|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
+|TireLocation5|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
+|TireLocation6|Location of tire on vehicle|string(200)||Ex. “front passenger” or “right front”|
+|ServiceDescription|Service Classification / Description|string(200)||i.e., "sidewall" or "screw in tread" - incorporate dropdown into POS screen?|
+|TireBrand|Replacement Tire Make/Brand|string(25)|Y||
+|TireModel|Replacement Tire Model|string(25)|||
+|TireSize|Replacement Tire Size|string(25)|Y||
+|TireCost|Replacement Tire Price|money|Y||
+
+
+## Data Fields (Sales):|
 
 Sales Fields: JSON header “Sales”
 
-Field Name	Field Desc	Data Type	Required	Notes
-OrgID	Organization / Franchise ID	int	N	Optional ID for grouping Shops. Will be 0 if not passed in
-ShopID	Dealer/Store/Shop ID	string(25)	Y	Shop that made the sale
-InvoiceNumber	Sale Invoice Number	string(25)	Y	Invoice number for the sale
-SaleDate	Date Sold	datetime	Y	Date of the sale
-TireCount	Count of Tires Covered	int	Y	Number of tires sold
-TireBrand	Tire Make/Brand	string(25)	Y	for all tire sales with and without an attached TPP
-TireModel	Tire Model	string(25)		“”
-TireSize	Tire Size	string(25)	Y	“”
-TirePrice	Tire Retail Price	money	Y	“” what customer pays
-TireCost	Tire Wholesale Price	money	Y	“” what shop pays
-Data Fields (Cancellations):
+Field Name|Field Desc|Data Type|Required|Notes|
+|-----------|----------|-------------|---------|---------|
+|OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
+|ShopID|Dealer/Store/Shop ID|string(25)|Y|Shop that made the sale|
+|InvoiceNumber|Sale Invoice Number|string(25)|Y|Invoice number for the sale|
+|SaleDate|Date Sold|datetime|Y|Date of the sale|
+|TireCount|Count of Tires Covered|int|Y|Number of tires sold|
+|TireBrand|Tire Make/Brand|string(25)|Y|for all tire sales with and without an attached TPP|
+|TireModel|Tire Model|string(25)||“”|
+|TireSize|Tire Size|string(25)|Y|“”|
+|TirePrice|Tire Retail Price|money|Y|“” what customer pays|
+|TireCost|Tire Wholesale Price|money|Y|“” what shop pays|
 
-Cancellations Fields: JSON header “Cancellations”
 
-Field Name	Field Desc	Data Type	Required	Notes
-OrgID	Organization / Franchise ID	int	N	Optional ID for grouping Shops. Will be 0 if not passed in
-OriginalShopID	Dealer/Store/Shop ID	string(25)	Y	Shop ID from original sale and registration
-OriginalInvoiceNumber	Sale Invoice Number	string(25)	Y	Invoice from the original sale and registration
-CancelDate	Date Cancelled	datetime	Y	Date of the cancellation
-Notes on data types:
+
+## Data Fields (Cancellations):
+
+Cancellations Fields: JSON header “Cancellations”|
+
+Field Name|Field Desc|Data Type|Required|Notes|
+|-----------|----------|-------------|---------|---------|
+|OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
+|OriginalShopID|Dealer/Store/Shop ID|string(25)|Y|Shop ID from original sale and registration|
+|OriginalInvoiceNumber|Sale Invoice Number|string(25)|Y|Invoice from the original sale and registration|
+|CancelDate|Date Cancelled|datetime|Y|Date of the cancellation|
+
+### Notes on data types:
 
 Numeric Data: ABS can usually convert from string representations to appropriate numbers.
 
@@ -130,67 +148,43 @@ Money: Money / dollar amounts should be numeric with 2 decimal point precision o
 
 If any of data fields are required and empty or malformed, the API will return a HTTP status 400 “Bad Request”. It should be easy to determine which fields are not present in the JSON data or badly formed, feel free to contact us if seemingly valid data is being rejected.
 
-Registrations Example
+# Examples
+
+## Registrations Example
 
 Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
-curl --request POST \
-
---url https://data.absintegrations.com/v1/postdata/[companyName] \
-
---header 'authorization: Bearer eyJhb...SQj6A' \
-
+```
+curl --request POST \   
+--url https://data.absintegrations.com/v1/postdata/[companyName] \   
+--header 'authorization: Bearer eyJhb...SQj6A' \   
 --header 'content-type: application/json' \
-
 --data {
-
 "Registrations": [
-
 {
-
 "ShopID": "005308",
-
 "InvoiceNumber": "1044273",
-
 "PlanEnrollDate": "2018-12-04",
-
 "EmployeeID": "JP0078",
-
 "CustomerID": "5108-460340",
-
 "VehicleYear": "08",
-
 "VehicleMake": "GMC TRUCK",
-
 "VehicleModel": "SIERRA 1500 PICKUP",
-
 "VIN": "2GTEC19C481101249",
-
 "CurrentMileage": "187437",
-
 "TireCount": 4,
-
 "TPPPrice": 995.68,
-
 "TireBrand": "NIT",
-
 "TireModel": "P265/65R18 112T NITTO CROSSTEK 2",
-
 "TireSize": "2656518",
-
 "TirePrice": 188.99,
-
 "TireCost": 105.98,
-
 "TireDOT1": "DOT 73C2 KLH0913",
-
 "CommercialVehicle": "false"
-
 }
-
 ]
-
 }
+```
 
 That should give you a 200 success with “Successfully Posted” as the response.
 
@@ -329,18 +323,23 @@ That should give you a 200 success with “Successfully Posted” as the respons
 Query Flow
 
 All four data items (Registrations, Claims, Sales and Cancellations) can also be queried back with a simple HTTP GET request. Use the same authorization header and include the following:
-Field Name	Values	Required
-rec	
+Field Name|Values|Required
+rec|
 registrations, claims, sales or
 
 cancellations
 
 One of these 4 must be in the GET request
-OrgID	A valid OrgID if you are using them	No
-ShopID	A valid ShopID	Yes for registrations, claims & sales
-InvoiceNumber	A valid InvoiceNumber	Yes for registrations, claims & sales
-OriginalShopID	A valid ShopID cancellations only	Yes for cancellations
-OriginalInvoiceNumber	A valid ShopID cancellations only	Yes for cancellations
+
+|OrgID|A valid OrgID if you are using them|No|
+|-----------|----------|-------------|---------|---------|
+|ShopID|A valid ShopID|Yes for registrations, claims & sales|
+|InvoiceNumber|A valid InvoiceNumber|Yes for registrations, claims & sales|
+|OriginalShopID|A valid ShopID cancellations only|Yes for cancellations|
+|OriginalInvoiceNumber|A valid ShopID cancellations only|Yes for cancellations|
+
+
+
 Example: (registrations)
 
 curl --location --request GET https://data.absintegrations.com/v1/postdata/[companyname]?rec=registrations&partnerid=[partnerid]&shopid=12345&invoicenumber=12345 \
