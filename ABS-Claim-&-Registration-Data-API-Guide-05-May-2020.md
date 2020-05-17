@@ -1,4 +1,4 @@
-ABS Claim & Registration Data API Guide May 1, 2020
+# General
 
 Sending data to ABS is straightforward. The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look something like https://data.absintegrations.com/v1/postdata/tirecompany.
 
