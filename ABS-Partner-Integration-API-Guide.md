@@ -12,7 +12,7 @@ https://jwt.io/#debugger-io
 
 If your systems are not equipped to handle JWT token-based authentication, please contact us to discuss simpler but less secure options.
 
-# Authentication Flow
+# Authentication
 
 ABS will assign each partner a client secret (a long string of random numbers) and a partner id.
 
@@ -35,7 +35,7 @@ Return code will be standard HTTP Status codes with more information about each 
 * ```400 (Bad Request)``` The POST was missing required fields or all records were rejected. The body will be a JSON array of the fields that caused the error
 * ```401 (Unauthorized)``` Failed authorization, check your Partner ID and JWT Token
 
-# Testing Flow
+# Testing
 
 While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```partners_test``` rather than ```partners``` the url like this:
 
