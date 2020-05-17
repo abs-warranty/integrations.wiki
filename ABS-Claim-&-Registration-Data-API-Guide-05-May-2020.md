@@ -38,13 +38,13 @@ https://data.absintegrations.com/v1/postdata/tirecompany_test
 
 # Record Types The API Accepts
 
-## Data Fields (Registrations):
+## Registrations:
 
 Here is a list of our standard fields. If your system can’t generate each of these or if your system has key fields not listed, please contact ABS to discuss your specifics.
 
 The Field Name listed below would be the JSON labels for the application/json body of the POST to the API.
 
-Registration Fields: JSON header “Registrations”
+### Registration Tables: JSON header “Registrations”
 
 |Field Name|Field Desc|Data Type|Required|Notes|
 |----------|----------|---------|---------|---------|
@@ -75,14 +75,11 @@ Registration Fields: JSON header “Registrations”
 |CommercialVehicle|Commercial Vehicle|string(5)||Yes or No (Default is No)|
 
 
+## Claims:
 
+### Claims Table: JSON header “Claims”
 
-
-## Data Fields (Claims):
-
-Claim Fields: JSON header “Claims”
-
-Field Name|Field Desc|Data Type|Required|Notes|
+|Field Name|Field Desc|Data Type|Required|Notes|
 |-----------|----------|-------------|---------|---------|
 |OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
 |ShopID|Dealer/Store/Shop ID|string(25)|Y|Shop where the repair was performed|
@@ -108,11 +105,11 @@ Field Name|Field Desc|Data Type|Required|Notes|
 |TireCost|Replacement Tire Price|money|Y||
 
 
-## Data Fields (Sales):|
+## Sales:
 
-Sales Fields: JSON header “Sales”
+### Sales Fields: JSON header “Sales”
 
-Field Name|Field Desc|Data Type|Required|Notes|
+|Field Name|Field Desc|Data Type|Required|Notes|
 |-----------|----------|-------------|---------|---------|
 |OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
 |ShopID|Dealer/Store/Shop ID|string(25)|Y|Shop that made the sale|
@@ -125,13 +122,11 @@ Field Name|Field Desc|Data Type|Required|Notes|
 |TirePrice|Tire Retail Price|money|Y|“” what customer pays|
 |TireCost|Tire Wholesale Price|money|Y|“” what shop pays|
 
+## Cancellations:
 
+### Cancellations Fields: JSON header “Cancellations”
 
-## Data Fields (Cancellations):
-
-Cancellations Fields: JSON header “Cancellations”|
-
-Field Name|Field Desc|Data Type|Required|Notes|
+|Field Name|Field Desc|Data Type|Required|Notes|
 |-----------|----------|-------------|---------|---------|
 |OrgID|Organization / Franchise ID|int|N|Optional ID for grouping Shops. Will be 0 if not passed in|
 |OriginalShopID|Dealer/Store/Shop ID|string(25)|Y|Shop ID from original sale and registration|
@@ -155,9 +150,9 @@ If any of data fields are required and empty or malformed, the API will return a
 Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
 ```
-curl --request POST \   
---url https://data.absintegrations.com/v1/postdata/[companyName] \   
---header 'authorization: Bearer eyJhb...SQj6A' \   
+curl --request POST \
+--url https://data.absintegrations.com/v1/postdata/[companyName] \
+--header 'authorization: Bearer eyJhb...SQj6A' \
 --header 'content-type: application/json' \
 --data {
 "Registrations": [
@@ -181,142 +176,86 @@ curl --request POST \
 "TireCost": 105.98,
 "TireDOT1": "DOT 73C2 KLH0913",
 "CommercialVehicle": "false"
-}
-]
-}
+}]}
 ```
 
 That should give you a 200 success with “Successfully Posted” as the response.
 
-Claims Example
+## Claims Example
 
 Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
+```
 curl --request POST \
-
 --url https://data.absintegrations.com/v1/postdata/[companyName] \
-
 --header 'authorization: Bearer eyJhb...SQj6A' \
-
 --header 'content-type: application/json' \
-
 --data {
-
 "Claims": [
-
 {
-
 "ShopID": "0056678",
-
 "InvoiceNumber": "35554367",
-
 "ClaimDate": "2020-01-27",
-
 "OriginalShopID": "0056698",
-
 "OriginalInvoiceNumber": "9994498",
-
 "VehicleMileage": 96192,
-
 "TireClaimCount": 4,
-
 "CreditAmount": 64.04,
-
 "CostPerUnit": 60.00,
-
 "ServiceType": "REPLACE",
-
 "ServiceDescription": "FLAT REPAIR PASSENGER REAR",
-
 "TireBrand": "SUM",
-
 "TireModel": "235/60R18/XL 107V HTR A/S P02 BLK",
-
 "TireSize": "2356018",
-
 "TireCost" : 58.00
-
-}
-
-]
-
-}
+}]}
+```
 
 That should give you a 200 success with “Successfully Posted” as the response.
 
-Sales Example
+## Sales Example
 
 Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
+```
 curl --request POST \
-
 --url https://data.absintegrations.com/v1/postdata/[companyName] \
-
 --header 'authorization: Bearer eyJhb...SQj6A' \
-
 --header 'content-type: application/json' \
-
 --data {
-
 "Sales": [
-
 {
-
 "ShopID": "005054568",
-
 "InvoiceNumber": "354365667",
-
 "SaleDate": "2020-01-27",
-
 "TireCount": 4,
-
 "TireBrand": "SUM",
-
 "TireModel": "235/60R18/XL 107V HTR A/S P02 BLK",
-
 "TireSize": "2356018",
-
 "TirePrice": 225.09,
-
 "TireCost": 195.09
-
-}
-
-]
-
-}
+}]}
+```
 
 That should give you a 200 success with “Successfully Posted” as the response.
 
-Cancellations Example
+## Cancellations Example
 
 Call the API with the JWT as bearer token and a content type of application/json with the data in the body.
 
+```
 curl --request POST \
-
 --url https://data.absintegrations.com/v1/postdata/[companyName] \
-
 --header 'authorization: Bearer eyJhb...SQj6A' \
-
 --header 'content-type: application/json' \
-
 --data {
-
 "Cancellations": [
-
 {
-
 "OriginalShopID": "005054568",
-
 "OriginalInvoiceNumber": "354365667",
-
 "CancelDate": "2020-01-27"
-
-}
-
-]
-
-}
+}]}
+```
 
 That should give you a 200 success with “Successfully Posted” as the response.
 
