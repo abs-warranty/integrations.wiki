@@ -12,29 +12,26 @@ https://jwt.io/#debugger-io
 
 If your systems are not equipped to handle JWT token-based authentication, please contact us to discuss simpler but less secure options.
 
-Authentication Flow
+# Authentication Flow
 
 ABS will assign each partner a client secret (a long string of random numbers) and a partner id.
 
 Using standard web development libraries, the partner will generate a JWT token using the assigned secret with partnerid:<your partnerid> and claimdate: <current date in YYYY-MM-DD format> in the claims (a standard in JWT).
 
-The partner will call the API with a standard HTTP POST that has the following Headers set:
-
-header 'authorization: Bearer <JWT Token>'
-
-header 'content-type: application/json'
+The partner will call the API with a standard HTTP POST that has the following Headers set:   
+```header 'authorization: Bearer <JWT Token>'```   
+```header 'content-type: application/json'```
 
 The body of the post will be a JSON representation of the object being passed (Registrations, Claims, Sales or Cancellations) and the fields listed below in the data dictionary.
 
 Numbers should be passed as true numbers to make validation simpler, strings will be quoted as standard JSON.
 
-A successful post will return HTTP status 200 (Success)
+* A successful post will return HTTP status 200 (Success)
+* A post with multiple records where some were accepted and some were rejected will return HTTP status 206 (Partial Content) and a JSON array of the records accepted and the the fields that caused erors 
+* Missing or bad data will return HTTP status 400 (Bad Request) and a JSON array of the fields that caused the error
+* A failed authorization will return HTTP Status 401 (Unauthorized)
 
-Missing or bad data will return HTTP status 400 (Bad Request) and a JSON array of the fields that caused the error
-
-A failed authorization will return HTTP Status 401 (Unauthorized)
-
-Testing Flow
+# Testing Flow
 
 While testing and debugging the partner can send a header called “test” set to true to have the data go into a set of matching test tables and keep testing data out of the main tables. Alternatively, you can just append “_test” to your company name on the url like this:
 https://data.absintegrations.com/v1/postdata/tirecompany_test
@@ -46,10 +43,10 @@ The Field Name listed below would be the JSON labels for the application/json bo
 
 Registration Fields: JSON header “Registrations”
 
-Field Name	Field Desc	Data Type	Required	Notes
-OrgID	Organization / Franchise ID	int	N	Optional ID for grouping Shops. Will be 0 if not passed in
-ShopID	Dealer/Store/Shop ID	string(25)	Y	Shop where the tires were sold
-InvoiceNumber	Invoice Number	string(50)	Y	Invoice for the registration
+|Field Name	Field Desc	Data Type	Required	Notes
+|OrgID	Organization / Franchise ID	int	N	Optional ID for grouping Shops. Will be 0 if not passed in
+|ShopID	Dealer/Store/Shop ID	string(25)	Y	Shop where the tires were sold
+|InvoiceNumber	Invoice Number	string(50)	Y	Invoice for the registration
 PlanEnrollDate	Plan Enroll Date	datetime	Y	Date of enrollment
 EmployeeID	Employee ID	string(50)	Y	To track individual responsible for TPP sale
 CustomerID	Customer ID	String(50)	Y	Enables data to be filtered by individual customer (could be customer name or customer id number)
