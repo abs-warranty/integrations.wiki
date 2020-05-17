@@ -2,7 +2,7 @@
 
 Welcome to the ABS Partner API Doc.   
 
-The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look something like https://data.absintegrations.com/v2/postdata/tirecompany.
+The URL for the API is https://data.absintegrations.com. There will be a version number, endpoint and company name added to the end of the URL for each partner so your API URL will look something like     https://data.absintegrations.com/v2/postdata/tirecompany.
 
 The API uses a very simple REST protocol that, once authorized, just takes a FORM POST with some authorization info in the headers and a JSON representation of the data being sent in the body of the POST.
 
