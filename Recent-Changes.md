@@ -23,10 +23,10 @@ The API now is called partners and is v2 https://data.absintegrations.com/v2/par
 
 ## GET Calls
 There is a new GET call, ```registrationstatus``` that returns number of tires claimed against the registration as well as its current status:
-* 1 = Active
-* 2 = Cancelled
-* 3 = No Claims Left
-* 4 = Expired
+* ```1 = Active```
+* ```2 = Cancelled```
+* ```3 = No Claims Left```
+* ```4 = Expired```
 
 ## Additional
 We are deprecating the "test" header method of signaling that you want to use the testing schema rather than the live schema in favor of using only the ```partners/mycompany_test``` url for the posts and gets, this makes debugging much simpler. 
