@@ -185,7 +185,7 @@ curl --request POST \
 "VehicleModel": "SIERRA 1500 PICKUP",
 "VIN": "2GTEC19C481101249",
 "CurrentMileage": "187437",
-"TireCount": 4,
+"TiresCovered": 4,
 "TPPPrice": 995.68,
 "TireBrand": "NIT",
 "TireModel": "P265/65R18 112T NITTO CROSSTEK 2",
@@ -272,8 +272,8 @@ All four data items (Registrations, Claims, Sales and Cancellations) can also be
 | ------------- | --------------------------------------------- | ----------------------------------------- |
 | rec           | registrations, claims, sales or cancellations | One of these 4 must be in the GET request |
 | OrgID         | A valid OrgID if you are using them           | No                                        |
-| ShopID        | A valid ShopID                                | Yes for registrations, claims & sales     |
-| InvoiceNumber | A valid InvoiceNumber                         | Yes for registrations, claims & sales     |
+| ShopID        | A valid ShopID                                | Yes                                       |
+| InvoiceNumber | A valid InvoiceNumber                         | Yes                                       |
 
 
 ## Example: (Registrations)
