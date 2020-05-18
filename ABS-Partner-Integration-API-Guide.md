@@ -323,12 +323,56 @@ curl --location --request GET https://data.absintegrations.com/v2/partners/[comp
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
 
+returns
+
+```
+{
+    "PartnerID": 1001,
+    "OrgID": "",
+    "ShopID": "005108",
+    "InvoiceNumber": "104155",
+    "ClaimDate": "2020-01-27T00:00:00Z",
+    "RepairShopID": "005108",
+    "RepairInvoiceNumber": "104273",
+    "VIN": "",
+    "VehicleMileage": 96192,
+    "TireClaimCount": 4,
+    "CreditAmount": 64.04,
+    "CostPerUnit": 60,
+    "ServiceType": "REPLACE",
+    "ServiceDescription": "",
+    "TireLocation1": "",
+    "TireLocation2": "",
+    "TireLocation3": "",
+    "TireLocation4": "",
+    "TireLocation5": "",
+    "TireLocation6": "",
+    "TireBrand": "SUM",
+    "TireModel": "235/60R18/XL 107V SUMITOMO HTR A/S P02 BLK",
+    "TireSize": "2356018",
+    "TirePrice": 0,
+    "TireCost": 58.94
+}
+```
+
 ## Example: (Cancellations)
 
 ```
 curl --location --request GET https://data.absintegrations.com/v2/partners/[companyname]?rec=cancellations&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
+```
+
+returns
+
+```
+{
+    "PartnerID": 1001,
+    "OrgID": "",
+    "ShopID": "005108",
+    "InvoiceNumber": "104283",
+    "CancelDate": "2020-01-27T00:00:00Z"
+}
 ```
 
 ## Example: (Sales)
@@ -338,6 +382,25 @@ curl --location --request GET https://data.absintegrations.com/v2/partners/[comp
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
+
+returns
+
+```
+{
+    "PartnerID": 1001,
+    "OrgID": "",
+    "ShopID": "005058",
+    "InvoiceNumber": "354404",
+    "SaleDate": "2020-01-27T00:00:00Z",
+    "TireCount": 1,
+    "TireBrand": "",
+    "TireModel": "",
+    "TireSize": "",
+    "TirePrice": 99.99,
+    "TireCost": 78.16
+}
+```
+
 
 ---
 
