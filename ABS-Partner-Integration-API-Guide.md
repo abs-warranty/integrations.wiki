@@ -281,6 +281,39 @@ curl --location --request GET https://data.absintegrations.com/v2/partners/[comp
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
+returns
+
+```
+{
+    "PartnerID": 1001,
+    "OrgID": "",
+    "ShopID": "005108",
+    "InvoiceNumber": "104252",
+    "PlanEnrollDate": "2018-12-04T00:00:00Z",
+    "EmployeeID": "JP006",
+    "CustomerID": "5108-491514",
+    "VehicleYear": "08",
+    "VehicleMake": "LEXUS",
+    "VehicleModel": "IS 250",
+    "VIN": "JTHBK262X82078324",
+    "CurrentMileage": 175920,
+    "TiresCovered": 2,
+    "TPPPrice": 322.18,
+    "TireBrand": "SUM",
+    "TireModel": "225/40R18/XL 92W SUMITOMO HTR A/S P02",
+    "TireSize": "2254018",
+    "TirePrice": 104.98,
+    "TireCost": 74.01,
+    "TireDOT1": "",
+    "TireDOT2": "",
+    "TireDOT3": "",
+    "TireDOT4": "",
+    "TireDOT5": "",
+    "TireDOT6": "",
+    "CommercialVehicle": "false"
+}
+```
+
 
 ## Example: (Claims)
 
