@@ -8,6 +8,8 @@ https://data.absintegrations.com/v2/partners/tirecompany.
 
 The API uses a very simple REST protocol that, once authorized, just takes a FORM POST with some authorization info in the headers and a JSON representation of the data being sent in the body of the POST.
 
+* [Recent Changes](https://github.com/abs-warranty/integrations/wiki/Common-Terms)
+
 # Authentication
 
 For authentication ABS uses standard JWT tokens encrypted with a secret key that ABS will provide. We use the HS256 encryption format and will assign a partner id to be sent as a JWT claim. Think of the way we use JWTs as modern API keys without the security exposure of basic authentication. JWTs can be created by most web development libraries and can be tested out at sites like this one:
