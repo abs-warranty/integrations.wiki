@@ -319,7 +319,23 @@ curl --location --request GET https://data.absintegrations.com/v2/partners/[comp
 --header 'content-type: application/json' \
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
-
+returns:
+```
+{
+    "RegistrationID": 70,
+    "PartnerID": 1001,
+    "OrgID": "",
+    "ShopID": "005108",
+    "InvoiceNumber": "104252",
+    "PlanEnrollDate": "2018-12-04",
+    "TiresCovered": 2,
+    "TireClaimCount": 0,
+    "WarrantyStatus": 1,
+    "CancelDate": "",
+    "ExpireDate": "",
+    "Message": "Registration is Active"
+}
+```
 
 ### Responses
 
