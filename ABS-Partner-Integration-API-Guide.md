@@ -45,9 +45,9 @@ Return code will be standard HTTP Status codes with more information about each 
 
 # Testing
 
-While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```partners_test``` rather than ```partners``` the url like this:
+While testing and debugging you can read and write from testing tables rather than the production ones. This will keep testing data nicely segregated. All you need to do is POST to ```partners/mycompany_test``` rather than ```partners/mycompany``` the url like this:
 
-```https://data.absintegrations.com/v2/partners_test/tirecompany```
+```https://data.absintegrations.com/v2/partners/tirecompany_test```
 
 # Record Types The API Accepts
 
