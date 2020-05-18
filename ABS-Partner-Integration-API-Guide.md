@@ -8,7 +8,7 @@ https://data.absintegrations.com/v2/partners/tirecompany.
 
 The API uses a very simple REST protocol that, once authorized, just takes a FORM POST with some authorization info in the headers and a JSON representation of the data being sent in the body of the POST.
 
-* [Recent Changes](https://github.com/abs-warranty/integrations/wiki/Common-Terms)
+* [Recent Changes](https://github.com/abs-warranty/integrations/wiki/Recent-Changes)
 
 # Authentication
 
