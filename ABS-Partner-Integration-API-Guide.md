@@ -298,6 +298,29 @@ curl --location --request GET https://data.absintegrations.com/v2/partners/[comp
 --header 'Authorization: Bearer eyJhbG...ciOiJI'
 ```
 
+## Example: (Sales)
+
+```
+curl --location --request GET https://data.absintegrations.com/v2/partners/[companyname]?rec=sales&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbG...ciOiJI'
+```
+
+---
+
+# Registration Status
+
+This is a special call to check on the status of a registration, call it just like GET Registration but it also returns the current status and number of tires left on the registration 
+
+## Example: (RegistrationStatus)
+
+```
+curl --location --request GET https://data.absintegrations.com/v2/partners/[companyname]?rec=registrationstatus&partnerid=[partnerid]&ShopID=12345&InvoiceNumber=12345 \
+--header 'content-type: application/json' \
+--header 'Authorization: Bearer eyJhbG...ciOiJI'
+```
+
+
 ### Responses
 
 * ```200 (Success)``` The record was retrieved and the requested record will be a JSON object in the body.
