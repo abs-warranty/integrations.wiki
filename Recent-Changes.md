@@ -8,12 +8,12 @@ The API now is called partners and is v2 https://data.absintegrations.com/v2/par
 
 ## Cancellations:
 * ```OrgID``` is now a Character Type, not Int
-* ```OriginalShopID``` is now ShopID
+* ```OriginalShopID``` is now ```ShopID```
 * ```OriginalInvoiceNumber``` is now ```InvoiceNumber```
 
 ## Claims:
 * ```OrgID``` is now a Character Type, not Int
-* ```OriginalShopID``` is now ShopID
+* ```OriginalShopID``` is now ```ShopID```
 * ```OriginalInvoiceNumber``` is now ```InvoiceNumber```
 * ```ShopID``` is now ```RepairShopID```
 * ```InvoiceNumber``` is now ```RepairInvoiceNumber```
