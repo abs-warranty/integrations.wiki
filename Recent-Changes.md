@@ -29,4 +29,4 @@ There is a new GET call, ```registrationstatus``` that returns number of tires c
 * 4 = Expired
 
 ## Additional
-We are deprecating the "test" header method of signaling that you want to use the testing schema rather than the live schema in favor of using only the ```partners_test``` url for the posts and gets, this makes debugging much simpler. 
+We are deprecating the "test" header method of signaling that you want to use the testing schema rather than the live schema in favor of using only the ```partners/mycompany_test``` url for the posts and gets, this makes debugging much simpler. 
