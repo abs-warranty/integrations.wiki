@@ -275,7 +275,7 @@ All four data items (Registrations, Claims, Sales and Cancellations) can also be
 | ShopID        | A valid ShopID                                | Yes                                       |
 | InvoiceNumber | A valid InvoiceNumber                         | Yes                                       |
 
-### Note: All dates will be in [RFC339 Format](https://tools.ietf.org/html/rfc3339) "2018-12-04T00:00:00Z"
+* Note: All dates will be in [RFC339 Format](https://tools.ietf.org/html/rfc3339) "2018-12-04T00:00:00Z"
 
 ## Example: (Registrations)
 
