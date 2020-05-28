@@ -409,7 +409,14 @@ returns
 
 # Registration Status
 
-This is a special call to check on the status of a registration, call it just like GET Registration but it also returns the current status and number of tires left on the registration 
+This is a special call to check on the status of a registration, call it just like GET Registration but it also returns the current status and number of tires left on the registration. 
+
+Possible values for ```WarrantyStatus```     
+1 "Registration is Active"
+2 "Registration is Cancelled"
+3 "No Tires left on Registration"
+4 "Registration is Expired"
+
 
 ## Example: (RegistrationStatus)
 
