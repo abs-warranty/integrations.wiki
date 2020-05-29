@@ -84,12 +84,12 @@ The Field Name listed below will be the JSON label for the application/json body
 | VIN               | VIN                     | string(50)  |          | If available                                                                                      |
 | CurrentMileage    | Current Vehicle Mileage | int         |          | Mileage at time of TPP registration/sale                                                          |
 | TiresCovered      | Count of Tires Covered  | int         | Y        | How many tires are covered on this registration                                                   |
-| TPPPrice          | TPP Price               | money       | Y        |                                                                                                   |
+| TPPPrice          | TPP Price               | money       | Y        | TPP Price Per Tire                                                                                                  |
 | TireBrand         | Tire Make/Brand         | string(25)  | Y        | For all tire sales with an attached TPP                                                           |
 | TireModel         | Tire Model              | string(25)  |          | “”                                                                                                |
 | TireSize          | Tire Size               | string(25)  | Y        | “”                                                                                                |
-| TirePrice         | Tire Retail Price       | money       | Y        | “”                                                                                                |
-| TireCost          | Tire Wholesale Price    | money       | Y        | “”                                                                                                |
+| TirePrice         | Tire Retail Price       | money       | Y        | Tire Retail Price Per Tire                                                                                                |
+| TireCost          | Tire Wholesale Price    | money       | Y        | Tire Cost Per Tire                                                                                                |
 | TireDOT1          | TireDOT1                | string(25)  | Y        | For all tire sales with an attached TPP / if available                                            |
 | TireDOT2          | TireDOT2                | string(25)  |          | “”                                                                                                |
 | TireDOT3          | TireDOT3                | string(25)  |          | “”                                                                                                |
