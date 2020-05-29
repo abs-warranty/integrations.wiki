@@ -89,7 +89,7 @@ The Field Name listed below will be the JSON label for the application/json body
 | TireModel         | Tire Model              | string(25)  |          | “”                                                                                                |
 | TireSize          | Tire Size               | string(25)  | Y        | “”                                                                                                |
 | TirePrice         | Tire Retail Price       | money       | Y        | Tire Retail Price Per Tire                                                                                                |
-| TireCost          | Tire Wholesale Price    | money       | Y        | Tire Cost Per Tire                                                                                                |
+| TireCost          | Tire Wholesale Price    | money       | Y        | Tire Wholesale Cost Per Tire                                                                                                |
 | TireDOT1          | TireDOT1                | string(25)  | Y        | For all tire sales with an attached TPP / if available                                            |
 | TireDOT2          | TireDOT2                | string(25)  |          | “”                                                                                                |
 | TireDOT3          | TireDOT3                | string(25)  |          | “”                                                                                                |
