@@ -70,6 +70,9 @@ The Field Name listed below will be the JSON label for the application/json body
 
 ## Registrations:
 
+* Only send in one registration if you sell more than one of the same tire, use TireCount and the DOT1, DOT2 etc fields. Sending the same ShopID and InvoiceNumber will update the registration, not add a new one.
+
+
 | Field Name        | Field Desc              | Data Type   | Required | Notes                                                                                             |
 | ----------------- | ----------------------- | ----------- | -------- | ------------------------------------------------------------------------------------------------- |
 | OrgID             | Organization ID         | string (50) | N        | Optional field for grouping things like ownership groups. Will be blank if not passed in          |
