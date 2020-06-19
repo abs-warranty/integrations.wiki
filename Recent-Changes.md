@@ -1,3 +1,7 @@
+# 2020-06-19 Backwards Compatible Change:
+
+Cancellations now allow a ```TireCancelCount``` value. Before now any cancellation would cancel all tires in the registration. With the new value a shop can cancel any unclaimed, uncanceled tires individually. Ignoring the field or sending ```TireCancelCount 0``` will still cancel the registration as before.
+
 # 2020-05-18 Version 2 (v2) Changes:
 
 The API now is called partners and is v2 https://data.absintegrations.com/v2/partners/tirecompany.
