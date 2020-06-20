@@ -423,10 +423,9 @@ Possible values for ```WarrantyStatus```
 
 Notes:
 * TiresCovered is the original number of Tires Covered from the Registration
-* TiresClaimed is the total claimed so far
-* TiresCancelled is the total cancelled so far
+* TireClaimCount is the total claimed so far
+* TireCancelCount is the total cancelled so far
 * TiresLeft is the number left on the registration 
-
 
 
 ## Example: (RegistrationStatus)
