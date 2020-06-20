@@ -49,7 +49,7 @@ While testing and debugging you can read and write from testing tables rather th
 
 ```https://data.absintegrations.com/v2/partners/tirecompany_test```
 
-# Record Types The API Accepts
+# Record Types the API Accepts
 
 The API accepts four main record types, they may not all be applicable to your use case.
 
@@ -421,6 +421,13 @@ Possible values for ```WarrantyStatus```
 3. No Tires left on Registration
 4. Registration is Expired
 
+Notes:
+* TiresCovered is the original number of Tires Covered from the Registration
+* TiresClaimed is the total claimed so far
+* TiresCancelled is the total cancelled so far
+* TiresLeft is the number left on the registration 
+
+
 
 ## Example: (RegistrationStatus)
 
@@ -440,6 +447,8 @@ returns:
     "PlanEnrollDate": "2018-12-04T00:00:00Z",
     "TiresCovered": 2,
     "TireClaimCount": 0,
+    "TireCancelCount": 0,
+    "TiresLeft": 2,
     "WarrantyStatus": 1,
     "CancelDate": "",
     "ExpireDate": "",
