@@ -450,6 +450,7 @@ returns:
     "WarrantyStatus": 1,
     "CancelDate": "",
     "ExpireDate": "",
+    "StatusDate": "",
     "Message": "Registration is Active"
 }
 ```
