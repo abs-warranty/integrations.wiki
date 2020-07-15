@@ -443,6 +443,7 @@ returns:
     "ShopID": "005108",
     "InvoiceNumber": "104252",
     "PlanEnrollDate": "2018-12-04T00:00:00Z",
+    "CreatedDate": "2018-11-04T00:00:00Z",
     "TiresCovered": 2,
     "TireClaimCount": 0,
     "TireCancelCount": 0,
