@@ -145,13 +145,15 @@ The Field Name listed below will be the JSON label for the application/json body
 
 ## Cancellations:
 
-| Field Name    | Field Desc           | Data Type   | Required | Notes                                                                                      |
-| ------------- | -------------------- | ----------- | -------- | ------------------------------------------------------------------------------------------ |
-| OrgID         | Organization ID      | string (50) | N        | Optional field for grouping by things like ownership group. Will be blank if not passed in |
-| ShopID        | Dealer/Store/Shop ID | string(25)  | Y        | Shop ID from original sale and registration                                                |
-| InvoiceNumber | Sale Invoice Number  | string(25)  | Y        | Invoice from the original sale and registration                                            |
-| TireCancelCount      | Count of Tires Cancelled    | int         | Y        | How many tires were cancelled                                                                |
-| CancelDate    | Date Cancelled       | datetime    | Y        | Date of the cancellation                                                                   |
+| Field Name    | Field Desc           | Data Type   | Required | Notes                                                                                  |
+| ------------- | -------------------- | ----------- | -------- | -------------------------------------------------------------------------------------- |
+| OrgID         | Organization ID      | string (50) | N        | Optional field for grouping. For example ownership group. Blank if not passed in       |
+| ShopID        | Dealer/Store/Shop ID | string(25)  | Y        | Shop ID from original sale and registration                                            |
+| InvoiceNumber | Sale Invoice Number  | string(25)  | Y        | Invoice from the original sale and registration                                        |
+| CancelShopID        | Dealer/Store/Shop ID | string(25)  | Y        | Shop ID where the tire registrations were cancelled                              |
+| CancelInvoiceNumber | Sale Invoice Number  | string(25)  | Y        | Invoice from the the shop where tire registrations were cancelled                |
+| TireCancelCount      | Count of Tires Cancelled    | int         | Y        | How many tires were cancelled                                            |
+| CancelDate    | Date Cancelled       | datetime    | Y        | Date of the cancellation                                                               |
 
 ### Notes on data types:
 
