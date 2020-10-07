@@ -1,6 +1,6 @@
 ## 2020-10-07 Backwards Compatible Change:
 
-Claims now have a ```ClaimShopID``` and ```ClaimInvoiceNumber```. The default logic now is to treat Claims with identical ```ShopID```, ```InvoiceNumber```, ```ClaimShopID``` and ```ClaimInvoiceNumber``` as updates rather than new inserts.
+Cancellations now have a ```CancelShopID``` and ```CancelInvoiceNumber```. The default logic now is to treat Cancellations with identical ```ShopID```, ```InvoiceNumber```, ```CancelShopID``` and ```CancelInvoiceNumber``` as updates rather than new Cancellations.
 
 
 ## 2020-06-19 Backwards Compatible Change:
