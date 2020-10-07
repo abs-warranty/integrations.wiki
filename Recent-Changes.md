@@ -1,3 +1,8 @@
+## 2020-10-07 Backwards Compatible Change:
+
+Claims now have a ```ClaimShopID``` and ```ClaimInvoiceNumber```. The default logic now is to treat Claims with identical ```ShopID```, ```InvoiceNumber```, ```ClaimShopID``` and ```ClaimInvoiceNumber``` as updates rather than new inserts.
+
+
 ## 2020-06-19 Backwards Compatible Change:
 
 Cancellations now allow a ```TireCancelCount``` value. Before now any cancellation would cancel all tires in the registration. With the new value a shop can cancel any unclaimed, uncanceled tires individually. Ignoring the field or sending ```TireCancelCount 0``` will still cancel the registration as before.
