@@ -128,6 +128,10 @@ The Field Name listed below will be the JSON label for the application/json body
 | TireSize            | Replacement Tire Size                | string(25)  | Y        |                                                                                             |
 | TireCost            | Replacement Tire Price               | money       | Y        |                                                                                             |
 
+#### Note on Claims: To accommodate retransmissions any claim with identical OrgID, ShopID, InvoiceNumber, RepairShopID and RepairInvoiceNumber will be treated as an update, not a new claim.
+
+
+
 ## Sales:
 
 | Field Name    | Field Desc             | Data Type   | Required | Notes                                                                                       |
@@ -154,6 +158,9 @@ The Field Name listed below will be the JSON label for the application/json body
 | CancelInvoiceNumber | Sale Invoice Number  | string(25)  | Y        | Invoice from the the shop where tire registrations were cancelled                |
 | TireCancelCount      | Count of Tires Cancelled    | int         | Y        | How many tires were cancelled                                            |
 | CancelDate    | Date Cancelled       | datetime    | Y        | Date of the cancellation                                                               |
+
+#### Note on Cancellations: To accommodate retransmissions any cancellation with identical OrgID, ShopID, InvoiceNumber, CancelShopID and CancelInvoiceNumber will be treated as an update, not a new cancellation.
+
 
 ### Notes on data types:
 
@@ -265,6 +272,8 @@ curl --request POST \
 {
 "ShopID": "005054568",
 "InvoiceNumber": "354365667",
+"CancelShopID": "005054568",
+"CancelInvoiceNumber": "365365167",
 "CancelDate": "2020-01-27"
 }]}
 ```
