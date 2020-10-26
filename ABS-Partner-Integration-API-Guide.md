@@ -274,6 +274,7 @@ curl --request POST \
 "InvoiceNumber": "354365667",
 "CancelShopID": "005054568",
 "CancelInvoiceNumber": "365365167",
+"TireCancelCount": "1",
 "CancelDate": "2020-01-27"
 }]}
 ```
