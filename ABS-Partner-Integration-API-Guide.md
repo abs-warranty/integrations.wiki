@@ -389,6 +389,8 @@ returns
     "OrgID": "",
     "ShopID": "005108",
     "InvoiceNumber": "104283",
+    "CancelShopID": "005108",
+    "CancelInvoiceNumber": "104283",
     "CancelDate": "2020-01-27T00:00:00Z"
 }
 ```
